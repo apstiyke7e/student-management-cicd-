@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f5f7fb" />
+    <meta
+      name="description"
+      content="A clear, friendly dashboard for managing student records."
+    />
+    <title>Classly — Student management</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+    <script type="module" src="./app.js"></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="Main navigation">
+        <a class="brand" href="#" aria-label="Classly home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 32 32" fill="none">
+              <path d="M7 8.5 16 4l9 4.5v15L16 28l-9-4.5v-15Z" fill="currentColor" opacity=".18" />
+              <path d="m8 9 8-4 8 4-8 4-8-4Z" fill="currentColor" />
+              <path d="M8 15.5 16 20l8-4.5M8 21l8 4.5 8-4.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M16 13v6.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" />
+            </svg>
+          </span>
+          <span>classly<span class="brand-period">.</span></span>
+        </a>
+
+        <div class="workspace-switcher">
+          <span class="workspace-avatar">N</span>
+          <span class="workspace-copy"><strong>Northstar Academy</strong><small>School workspace</small></span>
+          <svg class="switcher-chevron" viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4" /></svg>
+        </div>
+
+        <p class="nav-label">WORKSPACE</p>
+        <nav class="nav-links">
+          <a class="nav-link active" href="#overview" aria-current="page">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5" /><rect x="13.5" y="3.5" width="7" height="7" rx="1.5" /><rect x="3.5" y="13.5" width="7" height="7" rx="1.5" /><rect x="13.5" y="13.5" width="7" height="7" rx="1.5" /></svg>
+            Overview
+          </a>
+          <a class="nav-link" href="#students">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 20v-1.6a3.4 3.4 0 0 0-3.4-3.4H7.4A3.4 3.4 0 0 0 4 18.4V20M10 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7ZM16 4.2a3.5 3.5 0 0 1 0 6.7M20 20v-1.6a3.4 3.4 0 0 0-2.6-3.3" /></svg>
+            Students
+            <span class="nav-count" id="nav-student-count">08</span>
+          </a>
+          <a class="nav-link" href="#courses">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5v-16ZM4 5.5v14M8 7h8M8 11h8" /></svg>
+            Courses
+          </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+          <div class="help-card">
+            <span class="help-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M9.6 9a2.5 2.5 0 1 1 4.2 1.8c-1.1 1-1.8 1.3-1.8 2.7M12 17h.01" /></svg></span>
+            <strong>Need a hand?</strong>
+            <p>We’re always happy to help you get set up.</p>
+            <a href="mailto:support@classly.example">Visit help center <span aria-hidden="true">↗</span></a>
+          </div>
+          <button class="profile-button" type="button" aria-label="Signed in as Alex Morgan">
+            <span class="profile-avatar">AM</span>
+            <span class="profile-copy"><strong>Alex Morgan</strong><small>Administrator</small></span>
+            <span class="profile-more" aria-hidden="true">···</span>
+          </button>
+        </div>
+      </aside>
+
+      <main class="main-content">
+        <header class="topbar">
+          <div class="breadcrumbs"><span>Workspace</span><span class="crumb-divider">/</span><strong>Overview</strong></div>
+          <div class="topbar-actions">
+            <span class="date-label" id="today-label"></span>
+            <button class="icon-button notification-button" type="button" aria-label="Notifications">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9ZM10 21h4" /></svg><i></i>
+            </button>
+            <button class="top-avatar" type="button" aria-label="Alex Morgan profile">AM</button>
+          </div>
+        </header>
+
+        <div class="page-content">
+          <section class="welcome-row" id="overview">
+            <div>
+              <p class="eyebrow"><span class="live-dot"></span> YOUR SCHOOL AT A GLANCE</p>
+              <h1>Good morning, Alex <span class="wave" aria-hidden="true">✦</span></h1>
+              <p class="welcome-subtitle">Here’s what’s happening with your students today.</p>
+            </div>
+            <button class="button button-primary" id="add-student-button" type="button">
+              <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4v12M4 10h12" /></svg>
+              Add student
+            </button>
+          </section>
+
+          <section class="stats-grid" aria-label="Student overview statistics">
+            <article class="stat-card stat-card-primary">
+              <div class="stat-heading"><span>Total students</span><span class="stat-icon icon-lilac"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 20v-1.6a3.4 3.4 0 0 0-3.4-3.4H7.4A3.4 3.4 0 0 0 4 18.4V20M10 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7ZM16 4.2a3.5 3.5 0 0 1 0 6.7M20 20v-1.6a3.4 3.4 0 0 0-2.6-3.3" /></svg></span></div>
+              <div class="stat-value" id="total-students">—</div>
+              <div class="stat-foot"><span class="trend-up">↗ <span id="active-students">—</span> active</span><span>across all courses</span></div>
+              <div class="stat-sparkline sparkline-purple" aria-hidden="true"><svg viewBox="0 0 120 30" preserveAspectRatio="none"><path d="M0 24C10 22 12 16 22 19s13 3 21-4 13 1 21-2 12 5 20-2 13 3 20-5 10 0 16-4" /></svg></div>
+            </article>
+            <article class="stat-card">
+              <div class="stat-heading"><span>Courses offered</span><span class="stat-icon icon-peach"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5v-16ZM4 5.5v14M8 7h8M8 11h8" /></svg></span></div>
+              <div class="stat-value" id="total-courses">—</div>
+              <div class="stat-foot"><span class="stat-foot-strong">Learning paths</span><span>currently available</span></div>
+              <div class="stat-sparkline sparkline-orange" aria-hidden="true"><svg viewBox="0 0 120 30" preserveAspectRatio="none"><path d="M0 24c10 0 11-8 21-7s12 6 21 3 12-10 21-6 10 8 19 3 12 1 20-6 10 0 18-3" /></svg></div>
+            </article>
+            <article class="stat-card">
+              <div class="stat-heading"><span>Avg. class size</span><span class="stat-icon icon-mint"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 19V9m6 10V5m6 14v-7m6 7V3" /></svg></span></div>
+              <div class="stat-value" id="average-class-size">—</div>
+              <div class="stat-foot"><span class="stat-foot-strong">Students per course</span><span>on average</span></div>
+              <div class="stat-sparkline sparkline-green" aria-hidden="true"><svg viewBox="0 0 120 30" preserveAspectRatio="none"><path d="M0 22c8 2 14-8 23-5s14-7 22-4 12 10 21 5 12 3 20-1 12 4 19-4 10 3 15-2" /></svg></div>
+            </article>
+          </section>
+
+          <section class="content-grid" aria-label="Student insights">
+            <article class="panel course-panel" id="courses">
+              <div class="panel-heading">
+                <div><h2>Course breakdown</h2><p>Student enrollment by course</p></div>
+                <button class="select-button" id="course-period" type="button" aria-label="Course statistics period">This year <span aria-hidden="true">⌄</span></button>
+              </div>
+              <div class="course-chart-wrap">
+                <div class="donut-chart" id="course-donut" role="img" aria-label="Course enrollment breakdown">
+                  <div class="donut-center"><strong id="course-chart-total">—</strong><span>students</span></div>
+                </div>
+                <div class="course-legend" id="course-legend"></div>
+              </div>
+              <a class="panel-link" href="#students">View all courses <span aria-hidden="true">→</span></a>
+            </article>
+
+            <article class="panel activity-panel">
+              <div class="panel-heading">
+                <div><h2>Student activity</h2><p>Enrollment status overview</p></div>
+                <span class="status-period"><span class="live-dot"></span> LIVE</span>
+              </div>
+              <div class="activity-summary">
+                <div class="activity-number"><strong id="activity-active">—</strong><span>active students</span></div>
+                <span class="activity-rate" id="activity-rate">—% active</span>
+              </div>
+              <div class="activity-track" role="img" aria-label="Active and pending student enrollment">
+                <span class="activity-active" id="activity-active-bar"></span><span class="activity-pending" id="activity-pending-bar"></span>
+              </div>
+              <div class="activity-legend">
+                <span><i class="legend-dot dot-green"></i>Active <strong id="activity-active-count">—</strong></span>
+                <span><i class="legend-dot dot-yellow"></i>Pending <strong id="activity-pending-count">—</strong></span>
+              </div>
+              <div class="activity-note"><span class="note-sparkle">✦</span><p><strong>Looking good!</strong> Keep your student records up to date to get the most from your dashboard.</p></div>
+            </article>
+          </section>
+
+          <section class="panel students-panel" id="students">
+            <div class="students-heading">
+              <div><div class="title-with-count"><h2>All students</h2><span class="table-count" id="table-count">0</span></div><p>Manage and keep track of your student records.</p></div>
+              <button class="button button-secondary" id="export-button" type="button">
+                <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v9m0 0 3-3m-3 3L7 9m-3 5v3h12v-3" /></svg>
+                Export
+              </button>
+            </div>
+            <div class="table-toolbar">
+              <label class="search-box">
+                <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.7" cy="8.7" r="5.7" /><path d="m13 13 4 4" /></svg>
+                <input id="student-search" type="search" placeholder="Search by name, email or course..." autocomplete="off" />
+                <span class="search-shortcut">⌘ K</span>
+              </label>
+              <label class="filter-select-label"><span class="sr-only">Filter by course</span>
+                <select id="course-filter"><option value="">All courses</option></select>
+                <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4" /></svg>
+              </label>
+              <label class="filter-select-label"><span class="sr-only">Filter by status</span>
+                <select id="status-filter"><option value="">All statuses</option><option value="Active">Active</option><option value="Pending">Pending</option></select>
+                <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4" /></svg>
+              </label>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th scope="col">STUDENT</th><th scope="col">COURSE</th><th scope="col">YEAR</th><th scope="col">STATUS</th><th scope="col"><span class="sr-only">Actions</span></th></tr></thead>
+                <tbody id="student-table-body"></tbody>
+              </table>
+              <div class="empty-state" id="empty-state" hidden>
+                <span class="empty-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8" /><path d="m16 16 4.5 4.5M8 10.8h5.6" /></svg></span>
+                <strong>No students found</strong>
+                <p>Try adjusting your search or filters, or add a new student.</p>
+                <button class="button button-secondary" id="clear-filters-button" type="button">Clear filters</button>
+              </div>
+            </div>
+            <div class="table-footer"><span id="table-summary">Showing 0 students</span><div class="table-pagination"><button type="button" disabled aria-label="Previous page">‹</button><span>1</span><button type="button" disabled aria-label="Next page">›</button></div></div>
+          </section>
+          <footer class="page-footer"><span>Made for brighter classrooms <span class="footer-heart">♥</span></span><span>Classly · 2025</span></footer>
+        </div>
+      </main>
+    </div>
+
+    <dialog class="student-dialog" id="student-dialog" aria-labelledby="dialog-title">
+      <form id="student-form">
+        <div class="dialog-heading">
+          <div><span class="dialog-kicker">STUDENT RECORD</span><h2 id="dialog-title">Add a student</h2><p>Fill in the details to create a student profile.</p></div>
+          <button class="dialog-close" id="close-dialog-button" type="button" aria-label="Close dialog">×</button>
+        </div>
+        <input id="student-id" type="hidden" />
+        <label class="form-field">Full name <span>*</span><input id="student-name" name="name" type="text" placeholder="e.g. Jamie Parker" required maxlength="80" /></label>
+        <label class="form-field">Email address <span>*</span><input id="student-email" name="email" type="email" placeholder="jamie@example.com" required maxlength="254" /></label>
+        <div class="form-row">
+          <label class="form-field">Course <span>*</span><select id="student-course" name="course" required></select></label>
+          <label class="form-field">Year <span>*</span><select id="student-year" name="year" required><option value="Year 1">Year 1</option><option value="Year 2">Year 2</option><option value="Year 3">Year 3</option><option value="Year 4">Year 4</option></select></label>
+        </div>
+        <label class="form-field">Enrollment status<select id="student-status" name="status"><option value="Active">Active</option><option value="Pending">Pending</option></select></label>
+        <div class="dialog-actions"><button class="button button-secondary" id="cancel-dialog-button" type="button">Cancel</button><button class="button button-primary" id="save-student-button" type="submit">Add student</button></div>
+      </form>
+    </dialog>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>
