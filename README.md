@@ -42,4 +42,6 @@ The deploy job then connects to the EC2 instance over SSH and runs the image tag
 
 Before deploying, install Docker on the instance, allow inbound HTTP traffic on port `80`, and allow SSH from the GitHub runner (or use a self-hosted runner in your network). The Docker Hub repository must be public so the instance can pull the image without storing registry credentials on the server. Verify the EC2 host-key fingerprint through a trusted channel before adding its known-hosts line.
 
+`EC2_KNOWN_HOSTS` must contain the complete known-hosts entry for the exact value in `EC2_HOST`, not just the `ssh-ed25519` key. For port `22`, collect it with `ssh-keyscan -H -t ed25519 -p 22 <EC2_HOST>`; for a custom port, use that port in the command. Verify the key's SHA-256 fingerprint against the instance through a trusted channel (for example, AWS Systems Manager) before saving the full output as the secret. The host field in the entry must match `EC2_HOST` (or `[EC2_HOST]:PORT` for a custom port).
+
 The app is served by unprivileged Nginx on container port `8080`; the EC2 deploy maps host port `80` to container port `8080`.
