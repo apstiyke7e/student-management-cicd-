@@ -8,7 +8,7 @@ The app is static and needs no package installation. Serve the repository with a
 
 ```sh
 docker build -t student-management-cicd .
-docker run --rm -p 8080:80 student-management-cicd
+docker run --rm -p 8080:8080 student-management-cicd
 ```
 
 Open [http://localhost:8080](http://localhost:8080). Student records are stored in the browser's local storage, so they persist in that browser and are not shared across devices.
@@ -42,4 +42,4 @@ The deploy job then connects to the EC2 instance over SSH and runs the image tag
 
 Before deploying, install Docker on the instance, allow inbound HTTP traffic on port `80`, and allow SSH from the GitHub runner (or use a self-hosted runner in your network). The Docker Hub repository must be public so the instance can pull the image without storing registry credentials on the server. Verify the EC2 host-key fingerprint through a trusted channel before adding its known-hosts line.
 
-The app is served by Nginx on container port `80`.
+The app is served by unprivileged Nginx on container port `8080`; the EC2 deploy maps host port `80` to container port `8080`.

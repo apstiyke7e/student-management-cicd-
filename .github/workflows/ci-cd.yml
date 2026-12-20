@@ -35,7 +35,7 @@ jobs:
       - name: Build test image
         run: docker build --tag classly-integration-test .
       - name: Start test container
-        run: docker run --detach --rm --name classly-integration-test --publish 127.0.0.1:8080:80 classly-integration-test
+        run: docker run --detach --rm --name classly-integration-test --publish 127.0.0.1:8080:8080 classly-integration-test
       - name: Check HTTP endpoints
         run: npm run test:integration
       - name: Stop test container
@@ -132,6 +132,6 @@ jobs:
           docker run --detach \
             --name student-management \
             --restart unless-stopped \
-            --publish 80:80 \
+            --publish 80:8080 \
             "$IMAGE_NAME:$IMAGE_TAG"
           REMOTE
