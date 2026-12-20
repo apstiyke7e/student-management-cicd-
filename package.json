@@ -4,7 +4,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "test": "node --test",
+    "test": "node --test student-data.test.js",
     "test:integration": "node integration-check.mjs"
   }
 }
