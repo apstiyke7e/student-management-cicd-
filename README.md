@@ -21,16 +21,25 @@ Requires Node.js 22 or later:
 npm test
 ```
 
-## Docker Hub CI/CD
+The CI integration test builds and runs the Docker container, then checks the served HTML, CSS, JavaScript, and missing-asset response. Run it locally with a container listening on `127.0.0.1:8080` using `npm run test:integration`. The security job uses Trivy to scan source dependencies, secrets, and configuration for high and critical findings.
 
-The GitHub Actions workflow runs tests and builds the container on pull requests to `main`. On pushes to `main`, it also publishes:
+## GitHub Actions, Docker Hub, and EC2 deployment
+
+The GitHub Actions workflow runs unit, container integration, and security tests on pull requests and pushes to `main`. Once all checks pass, pushes to `main` publish:
 
 - `apstiyke72/student-management-cicd:latest`
 - `apstiyke72/student-management-cicd:sha-<commit>`
 
-Add these repository actions secrets under **Settings → Secrets and variables → Actions**:
+The deploy job then connects to the EC2 instance over SSH and runs the image tagged with that commit. Add these repository actions secrets under **Settings → Secrets and variables → Actions**:
 
 - `DOCKERHUB_USERNAME`: your Docker Hub username (`apstiyke72`)
 - `DOCKERHUB_TOKEN`: a Docker Hub access token with permission to push images
+- `EC2_HOST`: the instance's public DNS name or IP address
+- `EC2_USER`: the SSH login for the EC2 AMI (for example, `ubuntu` or `ec2-user`)
+- `EC2_SSH_PRIVATE_KEY`: the private key for that instance's SSH key pair
+- `EC2_KNOWN_HOSTS`: the verified SSH host-key line for the instance
+- `EC2_SSH_PORT`: optional SSH port; defaults to `22`
+
+Before deploying, install Docker on the instance, allow inbound HTTP traffic on port `80`, and allow SSH from the GitHub runner (or use a self-hosted runner in your network). The Docker Hub repository must be public so the instance can pull the image without storing registry credentials on the server. Verify the EC2 host-key fingerprint through a trusted channel before adding its known-hosts line.
 
 The app is served by Nginx on container port `80`.
